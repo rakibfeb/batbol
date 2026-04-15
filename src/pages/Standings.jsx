@@ -7,17 +7,17 @@ export default function Standings() {
   const [table, setTable] = useState([]);
 
   useEffect(() => {
-    API.get(`/standings/${id}`).then((res) =>
+    API.get(`/standings/${id}`).then(res =>
       setTable(res.data)
     );
-  }, []);
+  }, [id]);
 
   return (
     <div className="container">
-      <h2>Standings</h2>
+      <h2>Points Table</h2>
 
       {table.map((t, i) => (
-        <div key={i}>
+        <div key={i} className="league-item">
           {t.teamName} - {t.points} pts
         </div>
       ))}

@@ -4,6 +4,7 @@ import LeagueDetails from "./pages/LeagueDetails";
 import Standings from "./pages/Standings";
 import BottomNav from "./layout/BottomNav";
 import "./styles.css";
+import TeamPlayers from "./pages/TeamPlayers";
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/league/:id" element={<LeagueDetails />} />
         <Route path="/standings/:id" element={<Standings />} />
+        <Route path="/team/:id" element={<TeamPlayers />} />
       </Routes>
 
       <BottomNav />
