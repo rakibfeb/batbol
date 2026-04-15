@@ -1,0 +1,7 @@
+import axios from "axios";
+
+const API = axios.create({
+  baseURL: "https://dholakpur-api-ycen.onrender.com/api"
+});
+
+export default API;
