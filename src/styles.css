@@ -190,3 +190,55 @@ h3 {
   color: white;
   font-weight: 600;
 }
+
+/* 📊 POINTS TABLE */
+.points-table {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.table-header {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px 30px 30px 40px;
+  padding: 10px;
+  background: #2e7d32;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ROW */
+.table-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px 30px 30px 40px;
+  padding: 10px;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+/* TEAM NAME */
+.team-name {
+  font-weight: 500;
+}
+
+/* POINTS HIGHLIGHT */
+.points {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+/* TOP TEAM HIGHLIGHT */
+.table-row:nth-child(2) {
+  background: rgba(46,125,50,0.08);
+}
+
+/* EMPTY */
+.empty {
+  padding: 12px;
+  text-align: center;
+  color: #777;
+}

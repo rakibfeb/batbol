@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import Tabs from "../components/Tabs";
+import TableView from "../components/TableView";
 
 export default function LeagueDetails() {
   const { id } = useParams();
@@ -89,18 +90,11 @@ export default function LeagueDetails() {
 
           // 📊 TABLE TAB
           {
-            label: "Table",
-            content: (
-              <div>
-                <button
-                  className="table-btn"
-                  onClick={() => navigate(`/standings/${id}`)}
-                >
-                  View Points Table
-                </button>
-              </div>
-            ),
-          },
+  label: "Table",
+  content: (
+    <TableView tournamentId={id} />
+  ),
+},
         ]}
       />
     </div>

@@ -1,0 +1,72 @@
+import { useEffect, useState } from "react";
+import API from "../services/api";
+
+export default function TableView({ tournamentId }) {
+  const [table, setTable] = useState([]);
+
+  useEffect(() => {
+    fetchTable();
+  }, [tournamentId]);
+
+  const fetchTable = async () => {
+    try {
+      // 🟢 Get standings
+      const standingsRes = await API.get(
+        `/standings/${tournamentId}`
+      );
+
+      // 🟢 Get all teams
+      const teamsRes = await API.get(`/teams`);
+
+      const teams = teamsRes.data;
+
+      // 🔥 JOIN DATA
+      const merged = standingsRes.data.map((row) => {
+        const team = teams.find(
+          (t) => t._id === row.teamId
+        );
+
+        return {
+          teamName: team?.name || "Unknown",
+          played: row.played,
+          won: row.win,
+          lost: row.loss,
+          points: row.points,
+        };
+      });
+
+      setTable(merged);
+
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  return (
+    <div className="points-table">
+      <div className="table-header">
+        <span>#</span>
+        <span>Team</span>
+        <span>P</span>
+        <span>W</span>
+        <span>L</span>
+        <span>Pts</span>
+      </div>
+
+      {table.length === 0 ? (
+        <p className="empty">No standings available</p>
+      ) : (
+        table.map((team, index) => (
+          <div key={index} className="table-row">
+            <span>{index + 1}</span>
+            <span className="team-name">{team.teamName}</span>
+            <span>{team.played}</span>
+            <span>{team.won}</span>
+            <span>{team.lost}</span>
+            <span className="points">{team.points}</span>
+          </div>
+        ))
+      )}
+    </div>
+  );
+}
