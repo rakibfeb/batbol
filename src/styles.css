@@ -7,8 +7,8 @@ body {
 }
 
 .container {
-  padding: 16px;
-  max-width: 480px;
+  padding: 5px;
+  width: 97%;
   margin: auto;
   padding-bottom: 80px; /* space for bottom nav */
 }
