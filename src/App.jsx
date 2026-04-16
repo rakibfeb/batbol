@@ -1,22 +1,38 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Home from "./pages/Home";
+import Leagues from "./pages/Leagues"; // ✅ IMPORTANT
 import LeagueDetails from "./pages/LeagueDetails";
 import Standings from "./pages/Standings";
+import TeamPlayers from "./pages/TeamPlayers";
+
 import BottomNav from "./layout/BottomNav";
 import "./styles.css";
-import TeamPlayers from "./pages/TeamPlayers";
 
 export default function App() {
   return (
     <BrowserRouter>
+      
       <Routes>
+        {/* 🏠 Home */}
         <Route path="/" element={<Home />} />
+
+        {/* 🏆 Leagues List */}
+        <Route path="/leagues" element={<Leagues />} />
+
+        {/* 📄 League Details */}
         <Route path="/league/:id" element={<LeagueDetails />} />
+
+        {/* 📊 Standings */}
         <Route path="/standings/:id" element={<Standings />} />
+
+        {/* 👥 Team Players */}
         <Route path="/team/:id" element={<TeamPlayers />} />
       </Routes>
 
+      {/* 📱 Bottom Navigation (always visible) */}
       <BottomNav />
+      
     </BrowserRouter>
   );
 }

@@ -1,20 +1,29 @@
 import { FaHome, FaTrophy } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 export default function BottomNav() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <div className="bottom-nav">
-      <div className="nav-item" onClick={() => navigate("/")}>
+      
+      <div 
+        className={`nav-item ${location.pathname === "/" ? "active" : ""}`}
+        onClick={() => navigate("/")}
+      >
         <FaHome />
         <span>Home</span>
       </div>
 
-      <div className="nav-item">
+      <div 
+        className={`nav-item ${location.pathname === "/leagues" ? "active" : ""}`}
+        onClick={() => navigate("/leagues")}
+      >
         <FaTrophy />
         <span>Leagues</span>
       </div>
+
     </div>
   );
 }
