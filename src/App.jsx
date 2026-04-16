@@ -5,14 +5,14 @@ import Leagues from "./pages/Leagues"; // ✅ IMPORTANT
 import LeagueDetails from "./pages/LeagueDetails";
 import Standings from "./pages/Standings";
 import TeamPlayers from "./pages/TeamPlayers";
-
+import Navbar from "./layout/Navbar";
 import BottomNav from "./layout/BottomNav";
 import "./styles.css";
 
 export default function App() {
   return (
     <BrowserRouter>
-      
+      <Navbar/>
       <Routes>
         {/* 🏠 Home */}
         <Route path="/" element={<Home />} />

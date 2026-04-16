@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
-import Navbar from "../layout/Navbar";
+// import Navbar from "../layout/Navbar";
 import { useNavigate } from "react-router-dom";
 import Skeleton from "../components/Skeleton";
 
@@ -36,7 +36,7 @@ export default function Home() {
 
   return (
     <div className="container">
-      <Navbar />
+      {/* <Navbar /> */}
 
       {/* 🔴 LIVE */}
       <h3>Live Matches</h3>
