@@ -31,45 +31,78 @@ export default function Home() {
     }
   };
 
-  const liveMatches = matches.filter(m => m.status === "live");
-  const completedMatches = matches.filter(m => m.status === "completed");
+  // 🔥 Recent = LIVE first + COMPLETED
+  const recentMatches = [
+    ...matches.filter((m) => m.status === "live"),
+    ...matches.filter((m) => m.status === "completed"),
+  ];
+
+  // 🔥 Upcoming matches
+  const upcomingMatches = matches.filter(
+    (m) => m.status === "upcoming"
+  );
 
   return (
     <div className="container">
       {/* <Navbar /> */}
 
-      {/* 🔴 LIVE */}
-      <h3>Live Matches</h3>
+      {/* 🔥 RECENT MATCHES */}
+      <h3>Recent Matches</h3>
       <div className="scroll-row">
         {loading
-          ? Array(3).fill(0).map((_, i) => <Skeleton key={i} type="match" />)
-          : liveMatches.map(m => (
-              <div key={m._id} className="scroll-card">
-                <p>{m.teamA.name} vs {m.teamB.name}</p>
-                <span className="live">LIVE</span>
-              </div>
-            ))}
+          ? Array(3).fill(0).map((_, i) => (
+              <Skeleton key={i} type="match" />
+            ))
+          : recentMatches.length === 0 ? (
+              <p className="empty">No recent matches</p>
+            ) : (
+              recentMatches.map((m) => (
+                <div key={m._id} className="scroll-card">
+                  <p>
+                    {m.teamA.name} vs {m.teamB.name}
+                  </p>
+
+                  {m.status === "live" && (
+                    <span className="live">LIVE</span>
+                  )}
+
+                  {m.status === "completed" && (
+                    <small>{m.resultText}</small>
+                  )}
+                </div>
+              ))
+            )}
       </div>
 
-      {/* ✅ COMPLETED */}
-      <h3>Completed Matches</h3>
+      {/* 🔥 UPCOMING MATCHES */}
+      <h3>Upcoming Matches</h3>
       <div className="scroll-row">
         {loading
-          ? Array(3).fill(0).map((_, i) => <Skeleton key={i} type="match" />)
-          : completedMatches.map(m => (
-              <div key={m._id} className="scroll-card">
-                <p>{m.teamA.name} vs {m.teamB.name}</p>
-                <small>{m.resultText}</small>
-              </div>
-            ))}
+          ? Array(3).fill(0).map((_, i) => (
+              <Skeleton key={i} type="match" />
+            ))
+          : upcomingMatches.length === 0 ? (
+              <p className="empty">No upcoming matches</p>
+            ) : (
+              upcomingMatches.map((m) => (
+                <div key={m._id} className="scroll-card">
+                  <p>
+                    {m.teamA.name} vs {m.teamB.name}
+                  </p>
+                  <small>Upcoming</small>
+                </div>
+              ))
+            )}
       </div>
 
       {/* 🏆 TOURNAMENTS */}
       <h3>Tournaments</h3>
 
       {loading
-        ? Array(4).fill(0).map((_, i) => <Skeleton key={i} type="league" />)
-        : leagues.map(l => (
+        ? Array(4).fill(0).map((_, i) => (
+            <Skeleton key={i} type="league" />
+          ))
+        : leagues.map((l) => (
             <div
               key={l._id}
               className="league-item"
