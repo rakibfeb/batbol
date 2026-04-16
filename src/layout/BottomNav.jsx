@@ -21,7 +21,7 @@ export default function BottomNav() {
         onClick={() => navigate("/leagues")}
       >
         <FaTrophy />
-        <span>Leagues</span>
+        <span>Tournaments</span>
       </div>
 
     </div>
