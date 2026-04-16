@@ -2,7 +2,7 @@ export default function Navbar() {
   return (
     <div className="navbar">
       <span>☰</span>
-      <h2>Dholakpur</h2>
+      <h2>Kirkit</h2>
       <span></span>
     </div>
   );
