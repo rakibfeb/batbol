@@ -8,6 +8,8 @@ import TeamPlayers from "./pages/TeamPlayers";
 import Navbar from "./layout/Navbar";
 import BottomNav from "./layout/BottomNav";
 import "./styles.css";
+import ComingSoon from "./pages/ComingSoon";
+
 
 export default function App() {
   return (
@@ -28,6 +30,9 @@ export default function App() {
 
         {/* 👥 Team Players */}
         <Route path="/team/:id" element={<TeamPlayers />} />
+        {/* Coming Soon page */}
+        <Route path="/coming-soon" element={<ComingSoon />} />
+
       </Routes>
 
       {/* 📱 Bottom Navigation (always visible) */}
