@@ -202,7 +202,7 @@ h3 {
 /* HEADER */
 .table-header {
   display: grid;
-  grid-template-columns: 30px 1fr 30px 30px 30px 40px;
+  grid-template-columns: 30px 1fr 30px 30px 30px 40px 50px;
   padding: 10px;
   background: #2e7d32;
   color: white;
@@ -211,9 +211,20 @@ h3 {
 }
 
 /* ROW */
+.nrr {
+  font-weight: bold;
+}
+
+.nrr.positive {
+  color: #2e7d32; /* green */
+}
+
+.nrr.negative {
+  color: #c62828; /* red */
+}
 .table-row {
   display: grid;
-  grid-template-columns: 30px 1fr 30px 30px 30px 40px;
+  grid-template-columns: 30px 1fr 30px 30px 30px 40px 50px;
   padding: 10px;
   font-size: 13px;
   border-bottom: 1px solid #eee;
@@ -373,4 +384,18 @@ h3 {
 .nav-right svg:hover,
 .notif:hover {
   transform: scale(1.1);
+}
+
+.table-header span,
+.table-row span {
+  text-align: center;
+}
+
+.team-name {
+  text-align: left;
+}
+/* Top 4 teams (skip header → start from 2) */
+.table-row:nth-child(n+2):nth-child(-n+5) {
+  background: rgba(46,125,50,0.08);
+  font-weight: 500;
 }

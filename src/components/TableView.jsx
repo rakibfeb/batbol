@@ -32,6 +32,7 @@ export default function TableView({ tournamentId }) {
           won: row.win,
           lost: row.loss,
           points: row.points,
+          nrr: row.nrr,
         };
       });
 
@@ -51,6 +52,7 @@ export default function TableView({ tournamentId }) {
         <span>W</span>
         <span>L</span>
         <span>Pts</span>
+        <span>NRR</span> {/* LAST */}
       </div>
 
       {table.length === 0 ? (
@@ -64,6 +66,9 @@ export default function TableView({ tournamentId }) {
             <span>{team.won}</span>
             <span>{team.lost}</span>
             <span className="points">{team.points}</span>
+            <span className={`nrr ${team.nrr >= 0 ? "positive" : "negative"}`}>
+              {team.nrr > 0 ? `+${team.nrr}` : team.nrr}
+            </span>
           </div>
         ))
       )}
