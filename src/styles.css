@@ -158,12 +158,28 @@ h3 {
 
 .scroll-card {
   min-width: 160px;
-  background: white;
-  padding: 10px;
-  border-radius: 12px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  /* background: white; */
+  /* padding: 10px; */
+  /* border-radius: 12px; */
+  /* box-shadow: 0 3px 8px rgba(0,0,0,0.1); */
+}
+/* Hide scrollbar for Chrome, Safari */
+.scroll-row::-webkit-scrollbar {
+  display: none;
 }
 
+/* Hide scrollbar for IE, Edge */
+.scroll-row {
+  -ms-overflow-style: none;
+  scrollbar-width: none; /* Firefox */
+}
+.scroll-row {
+  scroll-snap-type: x mandatory;
+}
+
+.scroll-card {
+  scroll-snap-align: start;
+}
 .live {
   color: red;
   font-size: 12px;
@@ -398,4 +414,95 @@ h3 {
 .table-row:nth-child(n+2):nth-child(-n+5) {
   background: rgba(46,125,50,0.08);
   font-weight: 500;
+}
+
+.match-card {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 12px;
+  max-width: 100%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-family: sans-serif;
+}
+
+/* Header */
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.match-type {
+  background: #333;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+/* Team Row */
+.team-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.team-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-logo {
+  width: 20px;
+  height: 20px;
+}
+
+.team-name {
+  font-size: 15px;
+  color: #333;
+}
+
+/* Score */
+.team-score {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.overs {
+  color: #777;
+  font-size: 13px;
+}
+
+/* Winner highlight */
+.winner .team-name,
+.winner .team-score {
+  font-weight: bold;
+  color: #000;
+}
+
+/* Result */
+.result {
+  margin-top: 8px;
+  /* font-size: 14px; */
+  color: #2a6df4;
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+  .team-name {
+    font-size: 14px;
+  }
+
+  .team-score {
+    font-size: 14px;
+  }
+
+  .match-header {
+    font-size: 12px;
+  }
 }

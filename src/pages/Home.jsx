@@ -3,6 +3,7 @@ import API from "../services/api";
 // import Navbar from "../layout/Navbar";
 import { useNavigate } from "react-router-dom";
 import Skeleton from "../components/Skeleton";
+import MatchCard from "../components/MatchCard";
 
 export default function Home() {
   const [matches, setMatches] = useState([]);
@@ -51,27 +52,17 @@ export default function Home() {
       <div className="scroll-row">
         {loading
           ? Array(3).fill(0).map((_, i) => (
-              <Skeleton key={i} type="match" />
-            ))
+            <Skeleton key={i} type="match" />
+          ))
           : recentMatches.length === 0 ? (
-              <p className="empty">No recent matches</p>
-            ) : (
-              recentMatches.map((m) => (
-                <div key={m._id} className="scroll-card">
-                  <p>
-                    {m.teamA.name} vs {m.teamB.name}
-                  </p>
-
-                  {m.status === "live" && (
-                    <span className="live">LIVE</span>
-                  )}
-
-                  {m.status === "completed" && (
-                    <small>{m.resultText}</small>
-                  )}
-                </div>
-              ))
-            )}
+            <p className="empty">No recent matches</p>
+          ) : (
+            recentMatches.map((m) => (
+              <div key={m._id} className="scroll-card">
+                <MatchCard match={m} />
+              </div>
+            ))
+          )}
       </div>
 
       {/* 🔥 UPCOMING MATCHES */}
@@ -79,20 +70,20 @@ export default function Home() {
       <div className="scroll-row">
         {loading
           ? Array(3).fill(0).map((_, i) => (
-              <Skeleton key={i} type="match" />
-            ))
+            <Skeleton key={i} type="match" />
+          ))
           : upcomingMatches.length === 0 ? (
-              <p className="empty">No upcoming matches</p>
-            ) : (
-              upcomingMatches.map((m) => (
-                <div key={m._id} className="scroll-card">
-                  <p>
-                    {m.teamA.name} vs {m.teamB.name}
-                  </p>
-                  <small>Upcoming</small>
-                </div>
-              ))
-            )}
+            <p className="empty">No upcoming matches</p>
+          ) : (
+            upcomingMatches.map((m) => (
+              <div key={m._id} className="scroll-card">
+                <p>
+                  {m.teamA.name} vs {m.teamB.name}
+                </p>
+                <small>Upcoming</small>
+              </div>
+            ))
+          )}
       </div>
 
       {/* 🏆 TOURNAMENTS */}
@@ -100,17 +91,17 @@ export default function Home() {
 
       {loading
         ? Array(4).fill(0).map((_, i) => (
-            <Skeleton key={i} type="league" />
-          ))
+          <Skeleton key={i} type="league" />
+        ))
         : leagues.map((l) => (
-            <div
-              key={l._id}
-              className="league-item"
-              onClick={() => navigate(`/league/${l._id}`)}
-            >
-              {l.name}
-            </div>
-          ))}
+          <div
+            key={l._id}
+            className="league-item"
+            onClick={() => navigate(`/league/${l._id}`)}
+          >
+            {l.name}
+          </div>
+        ))}
     </div>
   );
 }

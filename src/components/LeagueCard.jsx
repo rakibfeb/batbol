@@ -24,8 +24,6 @@ export default function LeagueDetails() {
 
   return (
     <div className="container">
-      <h2>League</h2>
-
       <Tabs
         tabs={[
           {
