@@ -41,7 +41,7 @@ export default function MatchCard({ match }) {
       <div className={`team-row ${isTeamAWinner ? "winner" : ""}`}>
         <div className="team-left">
           <img
-            src={match.teamA?.logo || "/default.png"}
+            src={match.teamA?.logo || "/teamA.png"}
             alt="logo"
             className="team-logo"
           />
@@ -69,7 +69,7 @@ export default function MatchCard({ match }) {
       <div className={`team-row ${isTeamBWinner ? "winner" : ""}`}>
         <div className="team-left">
           <img
-            src={match.teamB?.logo || "/default.png"}
+            src={match.teamB?.logo || "/teamB.png"}
             alt="logo"
             className="team-logo"
           />
