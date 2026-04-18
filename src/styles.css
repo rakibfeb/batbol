@@ -2,7 +2,8 @@
 body {
   margin: 0;
   font-family: "Inter", sans-serif;
-  background: linear-gradient(180deg, #2e7d32, #f6f8f7);
+  /* background: linear-gradient(180deg, #2e7d32, #f6f8f7); */
+  background: whitesmoke;
   color: #1a1a1a;
 }
 
@@ -10,7 +11,8 @@ body {
   padding: 5px;
   width: 97%;
   margin: auto;
-  padding-bottom: 80px; /* space for bottom nav */
+  padding-bottom: 80px;
+  /* space for bottom nav */
 }
 
 /* 🧭 NAVBAR */
@@ -37,7 +39,7 @@ body {
   border-radius: 16px;
   margin-bottom: 14px;
 
-  box-shadow: 
+  box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.04),
     0 10px 30px rgba(0, 0, 0, 0.06);
 
@@ -71,7 +73,7 @@ body {
 
 /* 🏆 LEAGUE LIST */
 .league-item {
-  background: white;
+  background: #f5f5f5;
   padding: 14px;
   border-radius: 14px;
 
@@ -83,7 +85,7 @@ body {
 
   font-weight: 500;
 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   cursor: pointer;
 }
 
@@ -109,9 +111,17 @@ h3 {
 }
 
 @keyframes shimmer {
-  0% { background: #eee; }
-  50% { background: #ddd; }
-  100% { background: #eee; }
+  0% {
+    background: #eee;
+  }
+
+  50% {
+    background: #ddd;
+  }
+
+  100% {
+    background: #eee;
+  }
 }
 
 /* 📱 BOTTOM NAV */
@@ -124,7 +134,7 @@ h3 {
   max-width: 480px;
   margin: auto;
 
-  background: white;
+  background: whitesmoke;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -132,7 +142,7 @@ h3 {
   padding: 10px 0;
 
   border-top: 1px solid #eee;
-  box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
 }
 
 /* 🔘 NAV ITEM */
@@ -146,9 +156,10 @@ h3 {
 }
 
 .nav-item.active {
-  color: #2e7d32;
+  color: black;
   font-weight: 600;
 }
+
 .scroll-row {
   display: flex;
   overflow-x: auto;
@@ -163,6 +174,7 @@ h3 {
   /* border-radius: 12px; */
   /* box-shadow: 0 3px 8px rgba(0,0,0,0.1); */
 }
+
 /* Hide scrollbar for Chrome, Safari */
 .scroll-row::-webkit-scrollbar {
   display: none;
@@ -171,8 +183,10 @@ h3 {
 /* Hide scrollbar for IE, Edge */
 .scroll-row {
   -ms-overflow-style: none;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
+  /* Firefox */
 }
+
 .scroll-row {
   scroll-snap-type: x mandatory;
 }
@@ -180,11 +194,13 @@ h3 {
 .scroll-card {
   scroll-snap-align: start;
 }
+
 .live {
   color: red;
   font-size: 12px;
   font-weight: bold;
 }
+
 .tabs-header {
   display: flex;
   background: #eee;
@@ -202,7 +218,7 @@ h3 {
 }
 
 .tab.active {
-  background: #2e7d32;
+  background: black;
   color: white;
   font-weight: 600;
 }
@@ -212,7 +228,7 @@ h3 {
   background: white;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 /* HEADER */
@@ -220,7 +236,7 @@ h3 {
   display: grid;
   grid-template-columns: 30px 1fr 30px 30px 30px 40px 50px;
   padding: 10px;
-  background: #2e7d32;
+  background: black;
   color: white;
   font-size: 12px;
   font-weight: 600;
@@ -232,12 +248,15 @@ h3 {
 }
 
 .nrr.positive {
-  color: #2e7d32; /* green */
+  color: #2e7d32;
+  /* green */
 }
 
 .nrr.negative {
-  color: #c62828; /* red */
+  color: #c62828;
+  /* red */
 }
+
 .table-row {
   display: grid;
   grid-template-columns: 30px 1fr 30px 30px 30px 40px 50px;
@@ -260,7 +279,7 @@ h3 {
 
 /* TOP TEAM HIGHLIGHT */
 .table-row:nth-child(2) {
-  background: rgba(46,125,50,0.08);
+  background: rgba(46, 125, 50, 0.08);
 }
 
 /* EMPTY */
@@ -269,6 +288,7 @@ h3 {
   text-align: center;
   color: #777;
 }
+
 .skeleton-box {
   background: linear-gradient(90deg, #eee 25%, #ddd 37%, #eee 63%);
   background-size: 400% 100%;
@@ -277,8 +297,13 @@ h3 {
 }
 
 @keyframes shimmer {
-  0% { background-position: 100% 0; }
-  100% { background-position: 0 0; }
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
 }
 
 /* 🔥 NEW NAVBAR */
@@ -287,13 +312,14 @@ h3 {
   align-items: center;
   justify-content: space-between;
 
-  background: linear-gradient(135deg, #1b5e20, #2e7d32);
-  color: white;
+  /* background: linear-gradient(135deg, #1b5e20, #2e7d32); */
+  background: whitesmoke;
+  color: black;
 
   padding: 14px 16px;
   border-radius: 18px;
 
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 
   margin: 5px;
 }
@@ -312,6 +338,7 @@ h3 {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
+  color: black;
 }
 
 .nav-center p {
@@ -368,7 +395,7 @@ h3 {
   padding: 30px 20px;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 .coming-card h2 {
@@ -391,7 +418,9 @@ h3 {
   font-weight: 500;
 }
 
-.nav-left, .nav-right svg, .notif {
+.nav-left,
+.nav-right svg,
+.notif {
   cursor: pointer;
   transition: transform 0.2s ease;
 }
@@ -410,9 +439,10 @@ h3 {
 .team-name {
   text-align: left;
 }
+
 /* Top 4 teams (skip header → start from 2) */
 .table-row:nth-child(n+2):nth-child(-n+5) {
-  background: rgba(46,125,50,0.08);
+  background: rgba(46, 125, 50, 0.08);
   font-weight: 500;
 }
 
@@ -421,7 +451,8 @@ h3 {
   border-radius: 12px;
   padding: 12px;
   max-width: 100%;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  height: 155px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   font-family: sans-serif;
 }
 
@@ -505,4 +536,42 @@ h3 {
   .match-header {
     font-size: 12px;
   }
+}
+
+.upcoming-card {
+  background: #f5f5f5;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+.live-badge{
+  color: #c62828;
+
+}
+.match-card-list{
+  height: max-content;
+}
+
+
+.matches-container{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+}
+.team-logo-big{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+margin: 5px;
+  width: 80px;
+  height: 80px;
+      border-radius: 10px
+}
+
+.matches-card{
+    width: 174px;
+    height: 100px;
+    margin: 10px;
 }

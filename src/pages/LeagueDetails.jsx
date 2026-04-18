@@ -35,7 +35,13 @@ export default function LeagueDetails() {
       console.error("Error fetching data:", err);
     }
   };
-
+  const dateObj = new Date(matches[0]?.matchDate?.$date || matches[0]?.matchDate);
+  const formattedDateTime = dateObj.toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+  });
   return (
     <div className="container">
 
@@ -50,15 +56,28 @@ export default function LeagueDetails() {
                   <p>No matches</p>
                 ) : (
                   matches.map((m) => (
-                    <div key={m._id} className="match-card">
-                      <div className="team">
-                        {m.teamA?.name} vs {m.teamB?.name}
-                      </div>
+                    <div className="matches-container">
+                      <div className="team-logo-big">
 
-                      {m.resultText && (
-                        <p className="result">{m.resultText}</p>
+                        <img className="team-logo-big" src={`/public/teamA.png`} alt={m.teamA.name} />
+                      </div>
+                    <div key={m._id} className="scroll-card upcoming-card matches-card">
+                      <p>
+                        {m.teamA.name} vs {m.teamB.name}
+                      </p>
+
+                      <small><span className="match-date">{formattedDateTime}</span>
+                      </small>
+                      {m.resultText ? (
+                       <small> <p className="result">{m.resultText}</p></small>
+                      ) : (
+                       <small> <p className="result">upcoming</p></small>
                       )}
                     </div>
+                    <div className="team-logo-big">
+                      <img className="team-logo-big" src={`/public/teamB.png`} alt={m.teamB.name} />
+                    </div>
+                      </div>
                   ))
                 )}
               </div>
@@ -89,11 +108,11 @@ export default function LeagueDetails() {
 
           // 📊 TABLE TAB
           {
-  label: "Table",
-  content: (
-    <TableView tournamentId={id} />
-  ),
-},
+            label: "Table",
+            content: (
+              <TableView tournamentId={id} />
+            ),
+          },
         ]}
       />
     </div>

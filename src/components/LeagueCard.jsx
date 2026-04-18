@@ -29,7 +29,7 @@ export default function LeagueDetails() {
           {
             label: "Matches",
             content: matches.map(m => (
-              <div key={m._id} className="match-card">
+              <div key={m._id} className="scroll-card upcoming-card">
                 {m.teamA.name} vs {m.teamB.name}
               </div>
             )),

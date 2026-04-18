@@ -16,6 +16,8 @@ export default function Home() {
     fetchData();
   }, []);
 
+
+
   const fetchData = async () => {
     try {
       const [m, l] = await Promise.all([
@@ -42,7 +44,13 @@ export default function Home() {
   const upcomingMatches = matches.filter(
     (m) => m.status === "upcoming"
   );
-
+  const dateObj = new Date(upcomingMatches[0]?.matchDate?.$date || upcomingMatches[0]?.matchDate);
+  const formattedDateTime = dateObj.toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+  });
   return (
     <div className="container">
       {/* <Navbar /> */}
@@ -76,11 +84,13 @@ export default function Home() {
             <p className="empty">No upcoming matches</p>
           ) : (
             upcomingMatches.map((m) => (
-              <div key={m._id} className="scroll-card">
+              <div key={m._id} className="scroll-card upcoming-card">
                 <p>
                   {m.teamA.name} vs {m.teamB.name}
                 </p>
-                <small>Upcoming</small>
+
+                <small><span className="match-date">{formattedDateTime}</span>
+                </small>
               </div>
             ))
           )}
