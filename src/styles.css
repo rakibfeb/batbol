@@ -168,7 +168,7 @@ h3 {
 }
 
 .scroll-card {
-  min-width: 130px;
+  min-width: 210px;
   /* background: white; */
   /* padding: 10px; */
   /* border-radius: 12px; */
@@ -176,12 +176,12 @@ h3 {
 }
 
 /* Hide scrollbar for Chrome, Safari */
-.scroll-row::-webkit-scrollbar {
+.scroll-row::-webkit-scrollbar{
   display: none;
 }
 
 /* Hide scrollbar for IE, Edge */
-.scroll-row {
+.scroll-row{
   -ms-overflow-style: none;
   scrollbar-width: none;
   /* Firefox */
@@ -569,7 +569,9 @@ h3 {
 }
 
 .matches-card{
-    width: 174px;
+    width: 130px;;
     height: 100px;
-    margin: 10px 0px
+    margin: 10px 0px;
+    min-width: 158px;
+
 }
