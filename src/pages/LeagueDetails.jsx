@@ -59,7 +59,7 @@ export default function LeagueDetails() {
                     <div className="matches-container">
                       <div className="team-logo-big">
 
-                        <img className="team-logo-big" src={`/public/teamA.png`} alt={m.teamA.name} />
+                        <img className="team-logo-big" src={"/teamA.png"} alt={m.teamA.name} />
                       </div>
                     <div key={m._id} className="scroll-card upcoming-card matches-card">
                       <p>
@@ -75,7 +75,7 @@ export default function LeagueDetails() {
                       )}
                     </div>
                     <div className="team-logo-big">
-                      <img className="team-logo-big" src={`/public/teamB.png`} alt={m.teamB.name} />
+                      <img className="team-logo-big" src={"/teamB.png"} alt={m.teamB.name} />
                     </div>
                       </div>
                   ))
