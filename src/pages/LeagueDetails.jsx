@@ -129,8 +129,10 @@ export default function LeagueDetails() {
                         key={t._id}
                         className="league-item"
                         onClick={() => navigate(`/team/${t._id}`)}
+                        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
                       >
-                        {t.name}
+                        <span>{t.name}</span>
+                        <span>➜</span>
                       </div>
                     ))
                   )}
