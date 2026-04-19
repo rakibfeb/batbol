@@ -13,7 +13,7 @@ body {
   padding: 5px;
   width: 97%;
   margin: auto;
-  padding-bottom: 80px;
+  padding-bottom: 175%;
   /* space for bottom nav */
 }
 
@@ -334,6 +334,8 @@ h3 {
 /* CENTER */
 .nav-center {
   text-align: center;
+      margin-left: 32px;
+      padding: 2px;
 }
 
 .nav-center h2 {
@@ -584,7 +586,7 @@ h3 {
 }
 
 .content-area {
-  min-height: 250px; /* prevents jumping */
+  min-height: 560px; /* prevents jumping */
 }
 
 
