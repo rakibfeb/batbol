@@ -6,7 +6,9 @@ body {
   background: whitesmoke;
   color: #1a1a1a;
 }
-
+#root{
+  border-inline: none;
+}
 .container {
   padding: 5px;
   width: 97%;
