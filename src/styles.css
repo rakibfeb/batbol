@@ -318,7 +318,7 @@ h3 {
   background: whitesmoke;
   color: black;
 
-  padding: 14px 16px;
+  padding: 2px 13px;
   border-radius: 18px;
 
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
@@ -576,4 +576,29 @@ h3 {
     margin: 10px 0px;
     min-width: 158px;
 
+}
+.tabs-wrapper {
+  top: 70px; /* match your header height */
+  background: #f5f5f5;
+  z-index: 100;
+}
+
+.content-area {
+  min-height: 250px; /* prevents jumping */
+}
+
+
+.navbar-new {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  margin-top: 6px;
+}
+
+.tabs-header {
+  position: sticky;
+  top: 51px; /* 👈 adjust to navbar height */
+  z-index: 150;
+  background: #eee;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
