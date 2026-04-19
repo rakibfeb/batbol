@@ -10,6 +10,7 @@ export default function LeagueDetails() {
 
   const [matches, setMatches] = useState([]);
   const [teams, setTeams] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchData();
@@ -17,6 +18,7 @@ export default function LeagueDetails() {
 
   const fetchData = async () => {
     try {
+      setLoading(true);
       const m = await API.get(`/matches/tournament/${id}`);
       const t = await API.get(`/teams`);
 
@@ -26,8 +28,10 @@ export default function LeagueDetails() {
 
       setMatches(m.data);
       setTeams(filteredTeams);
+      setLoading(false);
     } catch (err) {
       console.error("Error fetching data:", err);
+      setLoading(false);
     }
   };
 
@@ -43,7 +47,9 @@ export default function LeagueDetails() {
               label: "Matches",
               content: (
                 <div className="content-area">
-                  {matches.length === 0 ? (
+                  {loading ? (
+                    <p>Loading matches...</p>
+                  ) : matches.length === 0 ? (
                     <p>No matches</p>
                   ) : (
                     matches.map((m) => {
@@ -113,7 +119,9 @@ export default function LeagueDetails() {
               label: "Teams",
               content: (
                 <div className="content-area">
-                  {teams.length === 0 ? (
+                  {loading ? (
+                    <p>Loading teams...</p>
+                  ) : teams.length === 0 ? (
                     <p>No teams</p>
                   ) : (
                     teams.map((t) => (

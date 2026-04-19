@@ -3,6 +3,7 @@ import API from "../services/api";
 
 export default function TableView({ tournamentId }) {
   const [table, setTable] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchTable();
@@ -10,6 +11,7 @@ export default function TableView({ tournamentId }) {
 
   const fetchTable = async () => {
     try {
+      setLoading(true);
       // 🟢 Get standings
       const standingsRes = await API.get(
         `/standings/${tournamentId}`
@@ -37,9 +39,11 @@ export default function TableView({ tournamentId }) {
       });
 
       setTable(merged);
+      setLoading(false);
 
     } catch (err) {
       console.error(err);
+      setLoading(false);
     }
   };
 
@@ -52,12 +56,12 @@ export default function TableView({ tournamentId }) {
         <span>W</span>
         <span>L</span>
         <span>Pts</span>
-        <span>NRR</span> {/* LAST */}
+        <span>NRR</span>
       </div>
 
-      {table.length === 0 ? (
-        <p className="empty">No standings available</p>
-      ) : (
+      {loading ? (
+        <p className="loading">Loading...</p>
+      ) : table.length > 0 ? (
         table.map((team, index) => (
           <div key={index} className="table-row">
             <span>{index + 1}</span>
@@ -71,6 +75,8 @@ export default function TableView({ tournamentId }) {
             </span>
           </div>
         ))
+      ) : (
+        <p className="empty">No standings available</p>
       )}
     </div>
   );
