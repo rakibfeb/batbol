@@ -52,6 +52,7 @@ export default function Leagues() {
                 onClick={() => navigate(`/league/${l._id}`)}
               >
                 {l.name}
+                <span>➜</span>
               </div>
             ))
           )}
