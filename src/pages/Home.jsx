@@ -110,6 +110,7 @@ export default function Home() {
             onClick={() => navigate(`/league/${l._id}`)}
           >
             {l.name}
+            <span>➜</span>
           </div>
         ))}
     </div>
