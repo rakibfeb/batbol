@@ -128,8 +128,7 @@ export default function LeagueDetails() {
                       <div
                         key={t._id}
                         className="league-item"
-                        onClick={() => navigate(`/team/${t._id}`)}
-                        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                        onClick={() => navigate(`/team/${t._id}/players`)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
                       >
                         <span>{t.name}</span>
                         <span>➜</span>

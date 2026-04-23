@@ -1,18 +1,36 @@
-import { FaBars, FaSearch, FaBell } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { FaBars, FaSearch, FaBell, FaArrowLeft } from "react-icons/fa";
+import { useNavigate, useLocation } from "react-router-dom";
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isHome = location.pathname === "/";
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/");
+    }
+  };
 
   return (
     <div className="navbar-new">
       
-      {/* LEFT */}
-      <div 
-        className="nav-left"
-        onClick={() => navigate("/coming-soon")}
-      >
-        <FaBars />
+      {/* 🔥 LEFT */}
+      <div className="nav-left">
+        {isHome ? (
+          <FaBars
+            onClick={() => navigate("/coming-soon")}
+            style={{ cursor: "pointer" }}
+          />
+        ) : (
+          <FaArrowLeft
+            onClick={handleBack}
+            style={{ cursor: "pointer" }}
+          />
+        )}
       </div>
 
       {/* CENTER */}
@@ -24,14 +42,12 @@ export default function Navbar() {
       {/* RIGHT */}
       <div className="nav-right">
         
-        {/* 🔍 Search */}
-        <FaSearch 
+        <FaSearch
           onClick={() => navigate("/coming-soon")}
           style={{ cursor: "pointer" }}
         />
 
-        {/* 🔔 Notification */}
-        <div 
+        <div
           className="notif"
           onClick={() => navigate("/coming-soon")}
           style={{ cursor: "pointer" }}

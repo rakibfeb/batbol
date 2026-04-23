@@ -609,3 +609,91 @@ h3 {
   padding-bottom: calc(50px + env(safe-area-inset-bottom));
   flex: 1;
 }
+
+.tp-container {
+  padding: 12px;
+  background: #fff;
+  color: #000;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  scroll-padding-bottom: 80px;
+}
+
+.tp-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.tp-empty {
+  text-align: center;
+  color: #777;
+  margin-top: 40px;
+}
+
+/* 🔥 Card */
+.tp-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+/* Top row */
+.tp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tp-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tp-role {
+  font-size: 12px;
+  text-transform: uppercase;
+  border: 1px solid #000;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Badge */
+.tp-badge {
+  margin-left: 6px;
+  font-size: 10px;
+  padding: 2px 5px;
+  background: #000;
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* City */
+.tp-city {
+  font-size: 12px;
+  color: #666;
+  margin: 4px 0 8px;
+}
+
+/* Stats */
+.tp-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.tp-stats div {
+  text-align: center;
+}
+
+.tp-stats span {
+  display: block;
+  color: #777;
+  font-size: 11px;
+}
+
+.tp-stats strong {
+  font-size: 14px;
+}

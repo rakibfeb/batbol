@@ -11,10 +11,11 @@ import "./styles.css";
 import ComingSoon from "./pages/ComingSoon";
 
 
+
 export default function App() {
   return (
     <BrowserRouter>
-      <Navbar/>
+      <Navbar />
       <Routes>
         {/* 🏠 Home */}
         <Route path="/" element={<Home />} />
@@ -29,15 +30,17 @@ export default function App() {
         <Route path="/standings/:id" element={<Standings />} />
 
         {/* 👥 Team Players */}
-        <Route path="/team/:id" element={<TeamPlayers />} />
-        {/* Coming Soon page */}
+        <Route path="/team/:id/players" element={<TeamPlayers />} />        {/* Coming Soon page */}
+        
         <Route path="/coming-soon" element={<ComingSoon />} />
+
+
 
       </Routes>
 
       {/* 📱 Bottom Navigation (always visible) */}
       <BottomNav />
-      
+
     </BrowserRouter>
   );
 }
