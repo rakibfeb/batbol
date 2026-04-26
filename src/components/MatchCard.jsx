@@ -1,9 +1,12 @@
+import { useNavigate } from "react-router-dom";
+
 export default function MatchCard({ match }) {
+  const navigate = useNavigate();
+
   const isCompleted = match.status === "completed";
   const isLive = match.status === "live";
   const isUpcoming = match.status === "upcoming";
 
-  // ✅ Safe date parsing
   const dateObj = new Date(match.matchDate?.$date || match.matchDate);
 
   const formattedDateTime = dateObj.toLocaleString("en-IN", {
@@ -13,14 +16,12 @@ export default function MatchCard({ match }) {
     minute: "2-digit",
   });
 
-  // ✅ Use winner field (not text)
   const isTeamAWinner =
     isCompleted && match.winner === match.teamA?._id;
 
   const isTeamBWinner =
     isCompleted && match.winner === match.teamB?._id;
 
-  // ✅ Balls → Overs
   const formatOvers = (balls) => {
     if (!balls && balls !== 0) return "";
     const overs = Math.floor(balls / 6);
@@ -28,12 +29,21 @@ export default function MatchCard({ match }) {
     return `${overs}.${remainingBalls}`;
   };
 
+  // ✅ Navigation handler
+  const handleClick = () => {
+    if (isLive) {
+      navigate(`/match/${match._id}/live`);
+    } else {
+      navigate(`/match/${match._id}`);
+    }
+  };
+
   return (
-    <div className="match-card">
+    <div className="match-card" onClick={handleClick}>
+      
       {/* Header */}
       <div className="match-header">
         <span className="match-date">{formattedDateTime}</span>
-
         {isLive && <span className="live-badge">LIVE</span>}
       </div>
 
@@ -97,6 +107,7 @@ export default function MatchCard({ match }) {
         {isLive && "Match in progress"}
         {isUpcoming && "Match yet to start"}
       </p>
+
     </div>
   );
 }

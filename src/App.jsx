@@ -10,40 +10,40 @@ import BottomNav from "./layout/BottomNav";
 import "./styles.css";
 import ComingSoon from "./pages/ComingSoon";
 import MatchScoring from "./pages/MatchScoring";
-
+import MatchLayout from "./pages/MatchLayout";
+import Overview from "./pages/Overview";
+import Live from "./pages/Live";
+import Scorecard from "./pages/Scorecard";
+import Squad from "./pages/Squad";
 
 
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        {/* 🏠 Home */}
-        <Route path="/" element={<Home />} />
+  <Navbar />
 
-        {/* 🏆 Leagues List */}
-        <Route path="/leagues" element={<Leagues />} />
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/leagues" element={<Leagues />} />
+    <Route path="/league/:id" element={<LeagueDetails />} />
+    <Route path="/standings/:id" element={<Standings />} />
+    <Route path="/team/:id/players" element={<TeamPlayers />} />
+    <Route path="/coming-soon" element={<ComingSoon />} />
 
-        {/* 📄 League Details */}
-        <Route path="/league/:id" element={<LeagueDetails />} />
+    {/* 🔥 MATCH SYSTEM */}
+    <Route path="/match/:id" element={<MatchLayout />}>
+      <Route index element={<Overview />} />
+      <Route path="live" element={<Live />} />
+      <Route path="scorecard" element={<Scorecard />} />
+      <Route path="squad" element={<Squad />} />
+    </Route>
 
-        {/* 📊 Standings */}
-        <Route path="/standings/:id" element={<Standings />} />
+    {/* 🎯 ADMIN / SCORING */}
+    <Route path="/match/:id/score" element={<MatchScoring />} />
+  </Routes>
 
-        {/* 👥 Team Players */}
-        <Route path="/team/:id/players" element={<TeamPlayers />} />        {/* Coming Soon page */}
-        
-        <Route path="/coming-soon" element={<ComingSoon />} />
-
-        <Route path="/match/:id/score" element={<MatchScoring />} />
-
-
-      </Routes>
-
-      {/* 📱 Bottom Navigation (always visible) */}
-      <BottomNav />
-
-    </BrowserRouter>
+  <BottomNav />
+</BrowserRouter>
   );
 }

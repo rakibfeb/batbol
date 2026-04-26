@@ -905,3 +905,142 @@ h3 {
   font-size: 16px;
 }
 
+.match-card {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.match-card:hover {
+  transform: scale(1.02);
+}
+
+.live-page {
+  padding: 16px;
+  background: #0b0f14;
+  color: white;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.live-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.live-header h1 {
+  font-size: 36px;
+}
+
+.live-dot {
+  color: #00ff88;
+}
+
+/* CARD */
+.card {
+  background: #111827;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+/* SUMMARY */
+.summary {
+  display: flex;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* BALLS */
+.balls-row {
+  display: flex;
+  gap: 6px;
+}
+
+.ball {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ball.four {
+  background: #2563eb;
+}
+
+.ball.six {
+  background: #dc2626;
+}
+
+.ball.wicket {
+  background: black;
+  color: red;
+}
+
+/* PLAYERS */
+.player {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.name {
+  font-weight: bold;
+}
+
+.sub {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* COMMENTARY */
+.commentary {
+  background: #111827;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.over {
+  font-weight: bold;
+}
+
+.team-score {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.match-text {
+  background: #111827;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  text-align: center;
+  color: #00ff88;
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  background: #0b0f14;
+  border-bottom: 1px solid #222;
+}
+
+.tab {
+  padding: 12px 16px;
+  color: #aaa;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tab.active {
+  color: white;
+  border-bottom: 2px solid #00ff88;
+}
