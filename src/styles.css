@@ -1,10 +1,34 @@
 /* 🔥 GLOBAL */
+
+:root {
+  /* 🌞 LIGHT */
+  --bg: whitesmoke;
+  --text: #1a1a1a;
+  --card: #ffffff;
+  --border: #eee;
+  --secondary: #666;
+  --accent: #2e7d32;
+}
+
+.dark {
+  /* 🌙 Instagram-style dark */
+  --bg: #0f0f0f;
+  --card: #1a1a1a;
+  --border: #2a2a2a;
+
+  --text: #f5f5f5;
+  --secondary: #a8a8a8;
+
+  --accent: #0095f6; /* Instagram blue */
+}
+body,
+.match-card,
+.card {
+  transition: background 0.3s ease, color 0.3s ease;
+}
 body {
-  margin: 0;
-  font-family: "Inter", sans-serif;
-  /* background: linear-gradient(180deg, #2e7d32, #f6f8f7); */
-  background: whitesmoke;
-  color: #1a1a1a;
+  background: var(--bg);
+  color: var(--text);
 }
 #root{
   border-inline: none;
@@ -36,7 +60,8 @@ body {
 
 /* 🏏 MATCH CARD */
 .match-card {
-  background: #ffffff;
+  background: var(--card);
+  color: var(--text);
   padding: 16px;
   border-radius: 16px;
   margin-bottom: 14px;
@@ -75,7 +100,8 @@ body {
 
 /* 🏆 LEAGUE LIST */
 .league-item {
-  background: #f5f5f5;
+  background: var(--card);
+  color: var(--text);
   padding: 14px;
   border-radius: 14px;
 
@@ -136,14 +162,14 @@ h3 {
   max-width: 480px;
   margin: auto;
 
-  background: whitesmoke;
+  background: var(--card);
   display: flex;
   justify-content: space-around;
   align-items: center;
 
   padding: 10px 0;
 
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--border);
   box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
 }
 
@@ -153,12 +179,12 @@ h3 {
   flex-direction: column;
   align-items: center;
   font-size: 11px;
-  color: #888;
+  color: var(--secondary);
   cursor: pointer;
 }
 
 .nav-item.active {
-  color: black;
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -220,14 +246,14 @@ h3 {
 }
 
 .tab.active {
-  background: black;
-  color: white;
+  background: var(--card);
+  color: var(--text);
   font-weight: 600;
 }
 
 /* 📊 POINTS TABLE */
 .points-table {
-  background: white;
+  background: var(--card);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -238,8 +264,8 @@ h3 {
   display: grid;
   grid-template-columns: 30px 1fr 30px 30px 30px 40px 50px;
   padding: 10px;
-  background: black;
-  color: white;
+  background: var(--card);
+  color: var(--text);
   font-size: 12px;
   font-weight: 600;
 }
@@ -276,7 +302,7 @@ h3 {
 /* POINTS HIGHLIGHT */
 .points {
   font-weight: bold;
-  color: #2e7d32;
+  color: var(--accent);
 }
 
 /* TOP TEAM HIGHLIGHT */
@@ -315,8 +341,9 @@ h3 {
   justify-content: space-between;
 
   /* background: linear-gradient(135deg, #1b5e20, #2e7d32); */
-  background: whitesmoke;
-  color: black;
+  /* background: whitesmoke; */
+  background: var(--card);
+  color: var(--text);
 
   padding: 2px 13px;
   border-radius: 18px;
@@ -342,12 +369,13 @@ h3 {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: black;
+  color: var(--text);
 }
 
 .nav-center p {
   margin: 0;
   font-size: 10px;
+  color: var(--secondary);
   opacity: 0.8;
   letter-spacing: 1px;
 }
@@ -395,7 +423,7 @@ h3 {
 }
 
 .coming-card {
-  background: white;
+  background: var(--card);
   padding: 30px 20px;
   border-radius: 16px;
   text-align: center;
@@ -404,16 +432,16 @@ h3 {
 
 .coming-card h2 {
   margin-bottom: 10px;
-  color: #2e7d32;
+  color: var(--accent);
 }
 
 .coming-card p {
-  color: #666;
+  color: var(--secondary);
   margin-bottom: 20px;
 }
 
 .coming-card button {
-  background: #2e7d32;
+  background: var(--accent);
   color: white;
   border: none;
   padding: 10px 16px;
@@ -451,7 +479,7 @@ h3 {
 }
 
 .match-card {
-  background: #f5f5f5;
+  /* background: #f5f5f5; */
   border-radius: 12px;
   padding: 12px;
   max-width: 100%;
@@ -544,7 +572,7 @@ h3 {
 }
 
 .upcoming-card {
-  background: #f5f5f5;
+  background: var(--card);
   padding: 10px;
   /* border-radius: 12px; */
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
@@ -581,7 +609,7 @@ h3 {
 }
 .tabs-wrapper {
   top: 70px; /* match your header height */
-  background: #f5f5f5;
+  background: var(--card);
   z-index: 100;
 }
 
@@ -612,8 +640,8 @@ h3 {
 
 .tp-container {
   padding: 12px;
-  background: #fff;
-  color: #000;
+  background: var(--card);
+  color: var(--text);
   min-height: 100vh;
   padding-bottom: 80px;
   scroll-padding-bottom: 80px;
@@ -633,11 +661,11 @@ h3 {
 
 /* 🔥 Card */
 .tp-card {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
   margin-bottom: 10px;
-  background: #fff;
+  background: var(--card);
 }
 
 /* Top row */
@@ -655,7 +683,7 @@ h3 {
 .tp-role {
   font-size: 12px;
   text-transform: uppercase;
-  border: 1px solid #000;
+  border: 1px solid var(--border);
   padding: 2px 6px;
   border-radius: 6px;
 }
@@ -665,8 +693,8 @@ h3 {
   margin-left: 6px;
   font-size: 10px;
   padding: 2px 5px;
-  background: #000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--text);
   border-radius: 4px;
 }
 
@@ -801,7 +829,7 @@ h3 {
 /* 🏏 SCORECARD */
 .scorecard {
   margin-top: 20px;
-  background: white;
+  background: var(--card);
   padding: 16px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -845,7 +873,7 @@ h3 {
 }
 
 .modal {
-  background: white;
+  background: var(--card);
   padding: 20px;
   border-radius: 12px;
   max-width: 400px;
@@ -916,8 +944,8 @@ h3 {
 
 .live-page {
   padding: 16px;
-  background: #0b0f14;
-  color: white;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
 }
 
@@ -932,12 +960,12 @@ h3 {
 }
 
 .live-dot {
-  color: #00ff88;
+  color: var(--accent);
 }
 
 /* CARD */
 .card {
-  background: #111827;
+  background: var(--card);
   padding: 16px;
   border-radius: 12px;
   margin-bottom: 16px;
@@ -951,7 +979,7 @@ h3 {
 
 .label {
   font-size: 12px;
-  color: #aaa;
+  color: var(--secondary);
 }
 
 /* BALLS */
@@ -1041,6 +1069,156 @@ h3 {
 }
 
 .tab.active {
-  color: white;
+  /* color: white; */
   border-bottom: 2px solid #00ff88;
+}
+
+.scorecard-page {
+  padding: 16px;
+  background: #0b0f14;
+  color: white;
+}
+
+.innings {
+  margin-bottom: 24px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  color: #aaa;
+  padding: 6px;
+}
+
+.table td {
+  padding: 6px;
+  border-bottom: 1px solid #222;
+}
+
+.table tr:hover {
+  background: #111827;
+}
+
+.scorecard-page {
+  padding: 12px;
+  background: #0b0f14;
+  color: white;
+  font-size: 14px;
+}
+
+/* INNINGS BLOCK */
+.innings {
+  margin-bottom: 24px;
+}
+
+/* TABLE BASE */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* HEADER */
+.table th {
+  text-align: left;
+  font-size: 11px;
+  color: #888;
+  padding: 8px 4px;
+  font-weight: 500;
+}
+
+/* DATA */
+.table td {
+  padding: 10px 4px;
+  border-bottom: 1px solid #1f2937;
+  vertical-align: middle;
+}
+
+/* 🔥 ALIGN NUMBERS RIGHT */
+.table td:not(:first-child),
+.table th:not(:first-child) {
+  text-align: right;
+}
+
+/* PLAYER NAME COLUMN */
+.table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ROW SPACING */
+.table tr {
+  height: 42px;
+}
+
+/* HOVER (optional mobile safe) */
+.table tr:active {
+  background: #111827;
+}
+
+/* SECTION TITLE */
+.innings h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+/* 🔥 SEPARATE TABLES */
+.table + .table {
+  margin-top: 16px;
+}
+
+/* SMALL DEVICES OPTIMIZATION */
+@media (max-width: 480px) {
+  .table {
+    font-size: 12px;
+  }
+
+  .table td {
+    padding: 8px 2px;
+  }
+
+  .table th {
+    font-size: 10px;
+  }
+
+  .table td:first-child {
+    max-width: 90px;
+  }
+}
+
+.scorecard-page {
+  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+}
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  opacity: 0.7;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
 }

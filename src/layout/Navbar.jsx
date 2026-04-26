@@ -1,5 +1,6 @@
 import { FaBars, FaSearch, FaBell, FaArrowLeft } from "react-icons/fa";
 import { useNavigate, useLocation } from "react-router-dom";
+import ThemeToggle from "../components/ThemeToggle";
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ export default function Navbar() {
 
   return (
     <div className="navbar-new">
-      
+
       {/* 🔥 LEFT */}
       <div className="nav-left">
         {isHome ? (
@@ -41,7 +42,7 @@ export default function Navbar() {
 
       {/* RIGHT */}
       <div className="nav-right">
-        
+        <ThemeToggle />
         <FaSearch
           onClick={() => navigate("/coming-soon")}
           style={{ cursor: "pointer" }}
