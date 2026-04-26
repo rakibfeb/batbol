@@ -67,17 +67,26 @@ export default function LeagueDetails() {
                         }
                       );
 
+                      const isCompleted = !!m.resultText;
+
                       return (
                         <div key={m._id} className="matches-container">
+
+                          {/* LEFT TEAM */}
                           <div className="team-logo-big">
-                            <img
-                              className="team-logo-big"
-                              src={"/teamA.png"}
-                              alt={m.teamA.name}
-                            />
+                            <img src={"/teamA.png"} alt={m.teamA.name} />
                           </div>
 
-                          <div className="scroll-card upcoming-card matches-card">
+                          {/* MATCH CARD */}
+                          <div
+                            className="scroll-card upcoming-card matches-card"
+                            style={{ cursor: "pointer" }}
+                            onClick={() => {
+                              if (!isCompleted) {
+                                navigate(`/match/${m._id}/score`);
+                              }
+                            }}
+                          >
                             <p>
                               {m.teamA.name} vs {m.teamB.name}
                             </p>
@@ -88,7 +97,7 @@ export default function LeagueDetails() {
                               </span>
                             </small>
 
-                            {m.resultText ? (
+                            {isCompleted ? (
                               <small>
                                 <p className="result">{m.resultText}</p>
                               </small>
@@ -97,14 +106,32 @@ export default function LeagueDetails() {
                                 <p className="result">upcoming</p>
                               </small>
                             )}
+
+                            {/* 🔥 BUTTON */}
+                            {!isCompleted && (
+                              <button
+                                style={{
+                                  marginTop: "10px",
+                                  padding: "8px 12px",
+                                  borderRadius: "8px",
+                                  background: "#111",
+                                  color: "#fff",
+                                  border: "none",
+                                  width: "100%",
+                                }}
+                                onClick={(e) => {
+                                  e.stopPropagation(); // ❗ prevents card click double trigger
+                                  navigate(`/match/${m._id}/score`);
+                                }}
+                              >
+                                Start Scoring
+                              </button>
+                            )}
                           </div>
 
+                          {/* RIGHT TEAM */}
                           <div className="team-logo-big">
-                            <img
-                              className="team-logo-big"
-                              src={"/teamB.png"}
-                              alt={m.teamB.name}
-                            />
+                            <img src={"/teamB.png"} alt={m.teamB.name} />
                           </div>
                         </div>
                       );

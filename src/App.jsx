@@ -9,6 +9,8 @@ import Navbar from "./layout/Navbar";
 import BottomNav from "./layout/BottomNav";
 import "./styles.css";
 import ComingSoon from "./pages/ComingSoon";
+import MatchScoring from "./pages/MatchScoring";
+
 
 
 
@@ -34,6 +36,7 @@ export default function App() {
         
         <Route path="/coming-soon" element={<ComingSoon />} />
 
+        <Route path="/match/:id/score" element={<MatchScoring />} />
 
 
       </Routes>
